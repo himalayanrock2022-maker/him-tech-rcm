@@ -167,18 +167,5 @@
     "image": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=1200&q=80&auto=format&fit=crop",
     "imageAlt": "When Do FY 2027 ICD-10-PCS Updates Go Into Effect",
     "date": "2026-10-30"
-  },
-  {
-    "id": "1793400000002",
-    "title": "ICD-10 Coding Pitfalls: Avoiding Compliance Risk",
-    "category": "Medical Coding",
-    "excerpt": "Learn the common ICD-10 coding mistakes that can lead to denials, audits, compliance risks, and lost revenue.",
-    "seoTitle": "ICD-10 Coding Pitfalls: Avoiding Compliance Risk | Hima Tech RCM",
-    "seoDescription": "Avoid the most common ICD-10 coding mistakes. Learn how unspecified codes, poor documentation, and outdated code sets create denials and audit risk.",
-    "slug": "icd-10-coding-pitfalls-avoiding-compliance-risk",
-    "content": "<h2>The Most Common ICD-10 Pitfalls</h2><ul><li><strong>Unspecified codes:</strong> Using unspecified codes when the record supports a more specific code</li><li><strong>Copy-forward errors:</strong> Copying old diagnoses that are no longer active</li><li><strong>Missing laterality and severity:</strong> Leaving out details payers now require</li><li><strong>Wrong 7th character:</strong> Incorrect encounter type for injuries and fractures</li><li><strong>Outdated code sets:</strong> Coding with last year's codes after October 1</li></ul><h2>How to Stay Compliant</h2><p>Audit charts regularly, train providers on documentation, and fix patterns — not just single claims. A small coding error repeated 100 times becomes a compliance problem.</p><p>Hima Tech RCM provides coding audits and RCM support to keep practices compliant and paid correctly.</p>",
-    "image": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=1200&q=80&auto=format&fit=crop",
-    "imageAlt": "ICD-10 Coding Pitfalls: Avoiding Compliance Risk",
-    "date": "2026-10-28"
   }
 ]
