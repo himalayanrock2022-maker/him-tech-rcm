@@ -1,114 +1,124 @@
-const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-const REPO = 'himalayanrock2022-maker/him-tech-rcm';
-const FILE_PATH = 'hima-final/blog.json';
-const BRANCH = 'master';
+const BLOG_URL =
+  "https://raw.githubusercontent.com/himalayanrock2022-maker/him-tech-rcm/master/hima-final/blog.json";
 
-// Wahi short URL map jo aapne blog API me use kiya
-const SHORT_URL_MAP = {
-  "when-do-fy-2027-icd-10-pcs-updates-go-into-effect-effective": "fy-2027-pcs-effective-date",
-  "icd-10-changes-2027-complete-list-of-new-deleted-revised": "icd-10-changes-2027",
-  "medicaid-income-rules-2026-caregiving-self-employment-work": "medicaid-income-rules-2026"
-};
+const BASE = "https://www.himatechrcm.com";
 
-function getShortSlug(slug) {
-  return SHORT_URL_MAP[slug] || slug;
+const staticPaths = [
+  "/",
+  "/about",
+  "/blog",
+  "/contact",
+  "/audit",
+  "/specialties",
+  "/services/medical-billing",
+  "/services/revenue-cycle-management",
+  "/services/medical-coding",
+  "/services/provider-credentialing",
+  "/services/payer-enrollment",
+  "/services/denial-management",
+  "/services/eligibility-verification",
+  "/services/claims-management",
+  "/services/prior-authorization",
+  "/services/caqh-management",
+  "/services/medicare-pecos",
+  "/services/medicaid-enrollment",
+  "/services/hospital-privileging",
+  "/services/credentialing-tracking",
+  "/tools/patient-bill-defender",
+  "/tools/doctor-rcm-portal",
+  "/privacy",
+  "/terms",
+  "/hipaa"
+];
+
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 }
 
-async function getBlogs() {
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/contents/${FILE_PATH}?ref=${BRANCH}`, {
-      headers: { Authorization: `token ${GITHUB_TOKEN}`, Accept: 'application/vnd.github.v3+json' }
-    });
-    if (!res.ok) return [];
-    const data = await res.json();
-    const content = Buffer.from(data.content, 'base64').toString('utf-8');
-    return JSON.parse(content);
-  } catch (e) {
-    return [];
-  }
-}
-
-function formatDate(dateStr) {
-  try {
-    return new Date(dateStr).toISOString().split('T')[0]; // YYYY-MM-DD
-  } catch {
-    return new Date().toISOString().split('T')[0];
-  }
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toISOString().split("T")[0];
 }
 
 export default async function handler(req, res) {
-  const blogs = await getBlogs();
-  const base = 'https://www.himatechrcm.com';
-  const today = formatDate(new Date());
+  try {
+    const response = await fetch(BLOG_URL);
 
-  // SEO FIX: Saare static URLs with lastmod + changefreq
-  const staticUrls = [
-    { loc: `${base}/`, priority: '1.0', changefreq: 'daily', lastmod: today },
-    { loc: `${base}/about`, priority: '0.8', changefreq: 'monthly', lastmod: today },
-    { loc: `${base}/blog`, priority: '0.9', changefreq: 'daily', lastmod: today },
-    { loc: `${base}/contact`, priority: '0.8', changefreq: 'monthly', lastmod: today },
-    { loc: `${base}/audit`, priority: '0.8', changefreq: 'monthly', lastmod: today },
-    { loc: `${base}/specialties`, priority: '0.7', changefreq: 'monthly', lastmod: today },
-    // Services - High Priority
-    { loc: `${base}/services/medical-billing`, priority: '0.9', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/revenue-cycle-management`, priority: '0.9', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/medical-coding`, priority: '0.9', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/provider-credentialing`, priority: '0.9', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/payer-enrollment`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/denial-management`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/eligibility-verification`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/claims-management`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/prior-authorization`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/caqh-management`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/medicare-pecos`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/medicaid-enrollment`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/hospital-privileging`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    { loc: `${base}/services/credentialing-tracking`, priority: '0.8', changefreq: 'weekly', lastmod: today },
-    // Tools
-    { loc: `${base}/tools/patient-bill-defender`, priority: '0.7', changefreq: 'monthly', lastmod: today },
-    { loc: `${base}/tools/doctor-rcm-portal`, priority: '0.7', changefreq: 'monthly', lastmod: today },
-    { loc: `${base}/privacy`, priority: '0.3', changefreq: 'yearly', lastmod: today },
-    { loc: `${base}/terms`, priority: '0.3', changefreq: 'yearly', lastmod: today },
-    { loc: `${base}/hipaa`, priority: '0.3', changefreq: 'yearly', lastmod: today },
-  ];
+    if (!response.ok) {
+      throw new Error("Blog data unavailable");
+    }
 
-  let xmlUrls = '';
-  staticUrls.forEach(u => {
-    xmlUrls += ` <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-    <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
-  </url>\n`;
-  });
+    const data = await response.json();
 
-  // SEO FIX: Blog posts - Sirf short slug, lastmod ke saath
-  const uniqueSlugs = new Set();
-  blogs.forEach(b => {
-    if (!b.slug &&!b.id) return;
-    if (b.status === 'draft') return; // Draft ko sitemap me mat dalo
+    const blogs = Array.isArray(data)
+      ? data
+      : data.posts || data.articles || [];
 
-    let slug = b.slug || b.id;
-    slug = getShortSlug(slug); // Long ko short me convert
+    const urls = new Map();
 
-    if (uniqueSlugs.has(slug)) return; // Duplicate rokna
-    uniqueSlugs.add(slug);
+    staticPaths.forEach(path => {
+      urls.set(BASE + path, "");
+    });
 
-    const lastmod = formatDate(b.lastModified || b.date || b.updatedAt || new Date());
-    xmlUrls += ` <url>
-    <loc>${base}/blog/${slug}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>\n`;
-  });
+    blogs.forEach(blog => {
+      if (!blog.slug) return;
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${xmlUrls}</urlset>`;
+      if (String(blog.status).toLowerCase() === "draft") {
+        return;
+      }
 
-  // SEO FIX: Caching + Correct Headers
-  res.setHeader('Content-Type', 'application/xml');
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
-  res.status(200).send(xml);
-};
+      const slug = String(blog.slug)
+        .trim()
+        .replace(/\.html$/, "");
+
+      const loc = BASE + "/blog/" + encodeURIComponent(slug);
+
+      const lastmod = formatDate(
+        blog.lastModified ||
+        blog.updatedAt ||
+        blog.date
+      );
+
+      urls.set(loc, lastmod);
+    });
+
+    let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+
+    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+
+    for (const [loc, lastmod] of urls) {
+      xml += "  <url>\n";
+      xml += `    <loc>${escapeXml(loc)}</loc>\n`;
+
+      if (lastmod) {
+        xml += `    <lastmod>${lastmod}</lastmod>\n`;
+      }
+
+      xml += "  </url>\n";
+    }
+
+    xml += "</urlset>";
+
+    res.setHeader(
+      "Content-Type",
+      "application/xml; charset=utf-8"
+    );
+
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=3600, stale-while-revalidate=86400"
+    );
+
+    return res.status(200).send(xml);
+
+  } catch (error) {
+    return res.status(503).send("Sitemap temporarily unavailable");
+  }
+}
