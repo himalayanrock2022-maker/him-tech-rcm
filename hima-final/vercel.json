@@ -1,10 +1,24 @@
-{
-  "redirects": [
-    {
-      "source": "/blog/when-to-change-rcm-company.html",
-      "destination": "/blog/when-to-change-rcm-company",
-      "permanent": true
-    }
+"redirects": [
+  {
+    "source": "/blog/when-to-change-rcm-company.html",
+    "destination": "/blog/when-to-change-rcm-company",
+    "permanent": true
+  },
+  {
+    "source": "/services/claims-management.html",
+    "destination": "/services/claims-management",
+    "permanent": true
+  },
+  {
+    "source": "/services/medicaid-enrollment.html",
+    "destination": "/services/medicaid-enrollment",
+    "permanent": true
+  },
+  {
+    "source": "/services/prior-authorization.html",
+    "destination": "/services/prior-authorization",
+    "permanent": true
+  }
   ],
   "rewrites": [
     { "source": "/tools/patient-bill-defender", "destination": "/tools/patient-bill-defender.html" },
