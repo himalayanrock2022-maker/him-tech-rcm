@@ -36,7 +36,7 @@ function formatDate(dateStr) {
   }
 }
 
-module.exports = async function handler(req, res) {
+export default = async function handler(req, res) {
   const blogs = await getBlogs();
   const base = 'https://www.himatechrcm.com';
   const today = formatDate(new Date());
