@@ -1,29 +1,29 @@
 {
   "redirects": [
-  {
-    "source": "/blog/when-to-change-rcm-company.html",
-    "destination": "/blog/when-to-change-rcm-company",
-    "permanent": true
-  },
-  {
-    "source": "/services/claims-management.html",
-    "destination": "/services/claims-management",
-    "permanent": true
-  },
-  {
-    "source": "/services/medicaid-enrollment.html",
-    "destination": "/services/medicaid-enrollment",
-    "permanent": true
-  },
-  {
-    "source": "/services/prior-authorization.html",
-    "destination": "/services/prior-authorization",
-    "permanent": true
-  }
+    {
+      "source": "/blog/when-to-change-rcm-company.html",
+      "destination": "/blog/when-to-change-rcm-company",
+      "permanent": true
+    },
+    {
+      "source": "/services/claims-management.html",
+      "destination": "/services/claims-management",
+      "permanent": true
+    },
+    {
+      "source": "/services/medicaid-enrollment.html",
+      "destination": "/services/medicaid-enrollment",
+      "permanent": true
+    },
+    {
+      "source": "/services/prior-authorization.html",
+      "destination": "/services/prior-authorization",
+      "permanent": true
+    }
   ],
   "rewrites": [
     { "source": "/tools/patient-bill-defender", "destination": "/tools/patient-bill-defender.html" },
-{ "source": "/blog/", "destination": "/blog.html" },
+    { "source": "/blog/", "destination": "/blog.html" },
     { "source": "/tools/doctor-rcm-portal", "destination": "/tools/doctor-rcm-portal.html" },
     { "source": "/sitemap.xml", "destination": "/api/sitemap.js" },
     { "source": "/about", "destination": "/about.html" },
@@ -43,7 +43,7 @@
     { "source": "/services/hospital-privileging", "destination": "/services/hospital-privileging.html" },
     { "source": "/services/credentialing-tracking", "destination": "/services/credentialing-tracking.html" },
     { "source": "/specialties", "destination": "/specialties.html" },
-    { "source": "/blog/:slug", "destination": "/blog.html" },
+    { "source": "/blog/:slug", "destination": "/api/blog-article?slug=:slug" },
     { "source": "/blog", "destination": "/blog.html" },
     { "source": "/audit", "destination": "/audit.html" },
     { "source": "/contact", "destination": "/contact.html" },
