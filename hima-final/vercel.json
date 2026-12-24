@@ -1,6 +1,16 @@
 {
   "redirects": [
     {
+  "source": "/blog/denial-management-strategies",
+  "destination": "/blog/how-to-reduce-medical-billing-denials-2027",
+  "permanent": true
+},
+{
+  "source": "/blog/denial-management-strategies.html",
+  "destination": "/blog/how-to-reduce-medical-billing-denials-2027",
+  "permanent": true
+},
+    {
       "source": "/blog/when-to-change-rcm-company.html",
       "destination": "/blog/when-to-change-rcm-company",
       "permanent": true
