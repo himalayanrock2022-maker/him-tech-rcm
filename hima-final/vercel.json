@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+  "source": "/blog/fy-2027-pcs-effective-date",
+  "destination": "/blog/when-do-fy-2027-icd-10-pcs-updates-go-into-effect-effective",
+  "permanent": true
+},
+    {
   "source": "/blog/denial-management-strategies",
   "destination": "/blog/how-to-reduce-medical-billing-denials-2027",
   "permanent": true
